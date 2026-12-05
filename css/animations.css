@@ -1,0 +1,157 @@
+/* ============================================================
+   css/animations.css  — Our Little World
+   Float · Glow · Calligraphy · Fade · Timeline · Breathing
+   ============================================================ */
+
+/* ── Floating hearts ─────────────────────────────────────────── */
+@keyframes floatUp {
+  0%   { opacity: 0;   transform: translate3d(0, 0, 0)       scale(0.8) rotate(-10deg); }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.3; }
+  100% { opacity: 0;   transform: translate3d(0, -110vh, 0) scale(1.1) rotate(10deg); }
+}
+
+/* ── Calligraphy artwork glow / breathing ────────────────────── */
+/*    Applied via .hero-calligraphy-name.loaded (set by JS)       */
+/*    Animate opacity + scale only (GPU-composited) instead of    */
+/*    re-rasterizing stacked drop-shadow filters every frame.     */
+@keyframes calligraphyGlow {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.015); }
+}
+
+.hero-calligraphy-name.loaded {
+  animation: calligraphyGlow 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ── Text fallback glow / breathing (shown when PNG is missing) ─ */
+@keyframes glowBreath {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.015); }
+}
+.hero-arabic-name {
+  text-shadow:
+    0 0 14px rgba(255, 111, 168, 0.70),
+    0 0 34px rgba(244, 182, 194, 0.42);
+  animation: glowBreath 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ── Soft pulse for "my fav" badge ──────────────────────────── */
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+.nickname-badge.fav {
+  display: inline-block;
+  animation: softPulse 2.5s ease-in-out infinite;
+}
+
+/* ── Scroll hint bounce ──────────────────────────────────────── */
+@keyframes bounceY {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+.scroll-hint { animation: bounceY 2s ease-in-out infinite; }
+
+/* ── Heart beat ──────────────────────────────────────────────── */
+@keyframes heartBeat {
+  0%   { transform: scale(1); }
+  14%  { transform: scale(1.25); }
+  28%  { transform: scale(1); }
+  42%  { transform: scale(1.15); }
+  70%  { transform: scale(1); }
+}
+.heart-beat { display: inline-block; animation: heartBeat 1.5s ease-in-out infinite; }
+
+/* ── Timeline draw ───────────────────────────────────────────── */
+@keyframes drawLine {
+  from { height: 0; }
+  to   { height: 100%; }
+}
+.timeline-line-fill.animating {
+  animation: drawLine 1.5s ease forwards;
+}
+
+/* ── Hero polaroid float ─────────────────────────────────────── */
+@keyframes polaroidFloat  {
+  0%, 100% { transform: translate3d(-65px, 8px, 0) rotate(-5deg);  }
+  50%       { transform: translate3d(-65px, 2px, 0) rotate(-5deg);  }
+}
+@keyframes polaroidFloat2 {
+  0%, 100% { transform: translate3d(58px, -6px, 0) rotate(3deg); }
+  50%       { transform: translate3d(58px, -12px, 0) rotate(3deg); }
+}
+@keyframes polaroidFloat3 {
+  0%, 100% { transform: translate3d(0px, 18px, 0) rotate(-2deg);  }
+  50%       { transform: translate3d(0px, 12px, 0) rotate(-2deg);  }
+}
+.hero-polar:nth-child(1) { animation: polaroidFloat  4s ease-in-out infinite; will-change: transform; }
+.hero-polar:nth-child(2) { animation: polaroidFloat2 4.8s ease-in-out infinite; will-change: transform; }
+.hero-polar:nth-child(3) { animation: polaroidFloat3 5.5s ease-in-out infinite; will-change: transform; }
+
+/* ── Music button pulse ──────────────────────────────────────── */
+@keyframes musicPulse {
+  0%, 100% { border-color: rgba(244,182,194,0.3); }
+  50%       { border-color: rgba(244,182,194,0.7); }
+}
+#music-btn.playing { animation: musicPulse 2s ease-in-out infinite; }
+
+/* ── Lightbox entrance ───────────────────────────────────────── */
+@keyframes lightboxIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+#lightbox.open #lightbox-img,
+#lightbox.open #lightbox-placeholder {
+  animation: lightboxIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* ── Message reveal ──────────────────────────────────────────── */
+@keyframes messageReveal {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.message-bubble.revealed .message-text {
+  animation: messageReveal 0.4s ease both;
+}
+
+/* ── Wedding card static gold border (avoid box-shadow repaints) */
+.wedding-card:hover     { animation: none; }
+
+/* ── Back-to-top hover ───────────────────────────────────────── */
+@keyframes backTopPop {
+  0%   { transform: translateY(0)  scale(1); }
+  50%  { transform: translateY(-3px) scale(1.1); }
+  100% { transform: translateY(0)  scale(1); }
+}
+#back-to-top:hover { animation: backTopPop 0.4s ease; }
+
+/* ── Reduced motion overrides ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-calligraphy-name.loaded,
+  .hero-arabic-name,
+  .scroll-hint,
+  .hero-polar,
+  .hero-polar:nth-child(1),
+  .hero-polar:nth-child(2),
+  .hero-polar:nth-child(3),
+  .counter-num,
+  .wedding-card,
+  .nickname-badge.fav,
+  #music-btn.playing {
+    animation: none !important;
+  }
+  /* Keep glow visible but static for reduced-motion */
+  .hero-calligraphy-name.loaded {
+    filter:
+      drop-shadow(0 0 12px rgba(246, 201, 120, 0.9))
+      drop-shadow(0 0 30px rgba(255, 180, 150, 0.6));
+  }
+  .hero-arabic-name {
+    text-shadow:
+      0 0 16px rgba(255, 111, 168, 0.7),
+      0 0 40px rgba(244, 182, 194, 0.4);
+  }
+}

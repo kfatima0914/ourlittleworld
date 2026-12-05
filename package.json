@@ -1,0 +1,9 @@
+{
+  "name": "our-little-world",
+  "version": "1.0.0",
+  "description": "Romantic mobile-first scrapbook for Fatima",
+  "scripts": {
+    "dev": "npx -y serve .",
+    "start": "npx -y serve ."
+  }
+}
